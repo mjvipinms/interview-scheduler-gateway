@@ -49,7 +49,6 @@ public class AuthenticationFilter implements GlobalFilter {
                     .mutate()
                     .header("X-User-Name", userName != null ? userName : "")
                     .header("X-User-Role", role != null ? role : "")
-                    .header("X-User-Id", userId != null ? userId.toString() : "")
                     .build();
             exchange.getAttributes().put("claims", claims);
             return chain.filter(exchange.mutate().request(mutatedRequest).build());
