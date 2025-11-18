@@ -14,10 +14,14 @@ public class CorsConfig {
     @Bean
     public CorsWebFilter corsWebFilter() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(Arrays.asList(
+
+        config.setAllowedOrigins(Arrays.asList(
                 "http://localhost:5173",
-                "http://interview-scheduler-frontend-prod.s3-website.eu-north-1.amazonaws.com"
+                "http://interview-scheduler-frontend-prod.s3-website.eu-north-1.amazonaws.com",
+                "https://lw4gyqiiih.execute-api.eu-north-1.amazonaws.com",
+                "https://7t6cu9vb6c.execute-api.eu-north-1.amazonaws.com"
         ));
+
         config.addAllowedHeader("*");
         config.addAllowedMethod("*");
         config.setAllowCredentials(true);
